@@ -22,7 +22,7 @@ int main() {
         setenv("CUBE_LANGUAGE","zh-Hans",1);
         [CubeLanguage setPreference:@"zh-Hans"];
         auto tips=[CubeVimTip matches:@""];
-        require(tips.count>=18 && tips.count<=28,@"unexpected number of tips");
+        require(tips.count==28,@"unexpected number of tips");
         require([tips isEqual:[CubeVimTip matches:@"  \t\n"]],@"empty search");
         require([tips.firstObject.title isEqual:@"开始打字（插入模式）"],@"first lesson");
         NSMutableSet* titles=[NSMutableSet set];
@@ -33,6 +33,9 @@ int main() {
             [titles addObject:tip.title];
             first(tip.title,tip.title);
             first(tip.keys,tip.title);
+            require(![tip.keys hasPrefix:@"Esc →"],tip.title);
+            if (![tip.keys isEqual:@"Esc"])
+                first([@"Esc → " stringByAppendingString:tip.keys],tip.title);
         }
         first(@"怎么退出vim",@"退出当前窗口");
         first(@"保存并退出",@"保存并退出");
@@ -61,6 +64,10 @@ int main() {
         first(@" ：q！ ",@"不保存退出");
         first(@"怎么输入冒号",@"输入英文冒号");
         first(@"Esc :wq Enter",@"保存并退出");
+        first(@"Esc → V → 方向键 → y",@"复制多行");
+        first(@"Esc → Shift + semicolon",@"输入英文冒号");
+        require([tips.firstObject.keys isEqual:@"i"],@"start typing with i");
+        require([[CubeVimTip matches:@":wq"].firstObject.keys isEqual:@":wq → 回车"],@"concise save and quit");
         first(@":set",@"显示行号");
         require([CubeVimTip matches:@":"].count>=6,@"list colon commands by prefix");
         first(@"dd",@"剪切一行");
@@ -80,12 +87,14 @@ int main() {
         [CubeLanguage setPreference:@"en"];
         require([tips.firstObject.title isEqual:@"Start typing (Insert mode)"],@"live English title");
         require([tips.firstObject.category isEqual:@"Getting Started"],@"English category");
-        require([quit.instruction containsString:@"lose unsaved changes"] && [quit.keys isEqual:@"Esc → :q! → Enter"],@"English caution");
+        require([quit.instruction containsString:@"lose unsaved changes"] && [quit.keys isEqual:@":q! → Enter"],@"English caution");
         require([exits isEqual:[CubeVimTip matches:@"退出"]],@"bilingual search order");
         first(@"怎么退出vim",@"Quit the current window");
         first(@"SAVE AND QUIT",@"Save and quit");
         first(@"v",@"Select text");
         first(@"V",@"Copy multiple lines");
+        first(@"Esc",@"Return to Normal mode");
+        require([[CubeVimTip matches:@"dd"].firstObject.keys isEqual:@"dd"],@"cut a line with dd");
         auto han=[NSCharacterSet characterSetWithRange:NSMakeRange(0x4e00,0x5200)];
         for (NSUInteger i=0;i<tips.count;++i) {
             CubeVimTip* tip=tips[i];
@@ -93,6 +102,9 @@ int main() {
                 require(s.length && [s rangeOfCharacterFromSet:han].location==NSNotFound,tip.title);
             first(tip.title,tip.title);
             first(tip.keys,tip.title);
+            require(![tip.keys hasPrefix:@"Esc →"],tip.title);
+            if (![tip.keys isEqual:@"Esc"])
+                first([@"Esc → " stringByAppendingString:tip.keys],tip.title);
             first(zhTitles[i],tip.title);
             first(zhKeys[i],tip.title);
         }

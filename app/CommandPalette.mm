@@ -541,7 +541,7 @@ NSImage* icon(NSString* symbol) {
         NSString* title=_guide ? (query.length ? CubeText(@"Matching commands",@"命令搜索结果") : _guide.section) : CubeText(@"Shell Commands",@"常用命令");
         if (_guide && commands.count)
             title=[NSString stringWithFormat:CubeText(@"%@   ·   %lu",@"%@   ·   %lu 项"),title,(unsigned long)commands.count];
-        NSString* vim=[NSString stringWithFormat:CubeText(@"Vim   ·   %lu      Press Esc for Normal mode, then follow the steps.",@"Vim   ·   %lu 项      先按 Esc 回到普通模式，再按步骤操作"),(unsigned long)tips.count];
+        NSString* vim=[NSString stringWithFormat:CubeText(@"Vim   ·   %lu      Press Esc in Vim to return to Normal mode.",@"Vim   ·   %lu 项      在 Vim 中按 Esc 可回到普通模式"),(unsigned long)tips.count];
         BOOL vimFirst=_guide.vimPage || _inVim;
         if (vimFirst) [self addSection:vim entries:tips];
         [self addSection:title entries:commands];

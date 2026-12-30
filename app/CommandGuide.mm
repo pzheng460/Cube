@@ -138,7 +138,8 @@ void rule(NSView* parent, CGFloat y) {
     _action.hidden=!command && !tip;
     _kind.textColor=tip.caution ? NSColor.systemOrangeColor : _accent;
     if (tip) {
-        _kind.stringValue=[NSString stringWithFormat:@"Vim  /  %@     %@",tip.category,tip.caution ? CubeText(@"Watch for unsaved changes",@"请留意未保存的改动") : CubeText(@"Press these keys in order",@"按顺序操作")];
+        _kind.stringValue=[NSString stringWithFormat:@"Vim  /  %@%@",tip.category,
+            tip.caution ? CubeText(@"     Watch for unsaved changes",@"     请留意未保存的改动") : @""];
         _example.stringValue=tip.keys;
         _instruction.stringValue=tip.instruction;
         _help.stringValue=CubeText(@"For reference only. No keys are sent to Vim.",@"仅供对照，不会向 Vim 发送按键");
