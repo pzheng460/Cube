@@ -1,0 +1,24 @@
+Unmatched solid-ssh-0.json.gz id=44 submitted=False key_to_rx_ms=105.841 next_rx_gap_us=20.042
+mode scene n p95_ms(key->rx rx->first_submit submit->gpu_end key->gpu_end gpu_end->first_display key->first_display) ge12 gpu_done_by_5_of_ge12 zero_first_of_ge12
+glass busy 80 0.848 5.533 2.332 6.773 12.754 17.510 23 12 9
+glass idle 80 0.567 3.119 1.792 5.815 16.674 20.476 15 10 9
+glass ssh 320 25.062 1.937 1.839 26.261 15.102 35.273 260 23 41
+glass ssh-tmux 80 26.106 1.161 1.726 26.748 12.418 35.157 62 3 8
+glass ssh5 80 8.262 1.049 1.284 9.217 14.178 19.299 43 14 12
+photo busy 80 1.123 3.474 1.748 4.914 9.311 12.847 6 4 3
+photo idle 80 2.237 2.372 1.726 4.248 15.961 23.603 13 9 7
+photo ssh 320 25.578 1.210 1.752 26.910 13.945 34.374 243 18 36
+photo ssh-tmux 80 26.182 2.319 1.390 26.992 13.876 38.250 64 5 13
+photo ssh5 80 6.940 1.388 1.703 7.963 13.952 18.049 38 15 10
+solid busy 80 1.556 4.501 1.478 5.982 10.729 14.544 13 7 10
+solid idle 80 0.291 3.301 1.730 3.999 16.950 19.613 11 7 4
+solid ssh 319 24.585 1.619 1.654 25.615 13.355 32.509 233 21 39
+solid ssh-tmux 80 26.182 1.892 1.687 27.238 13.544 34.514 63 4 8
+solid ssh5 80 6.693 1.303 1.624 7.768 11.012 17.794 27 5 10
+file phase intervals_gt_12.5ms gpu_finished_within_previous_presentation_plus_8.333ms
+glass-long-0.json.gz fixed 169 169
+glass-long-0.json.gz saturation 6 6
+photo-long-0.json.gz fixed 99 99
+photo-long-0.json.gz saturation 10 10
+solid-long-0.json.gz fixed 142 142
+solid-long-0.json.gz saturation 34 34

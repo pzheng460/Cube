@@ -1,0 +1,63 @@
+--- a/app/Frame.hpp
++++ b/app/Frame.hpp
+@@ -37,19 +37,17 @@
+     return preference==PacingMode::Auto && conserve ? PacingMode::Efficiency : preference;
+ }
+ 
+-// Main thread, monotonic seconds. Auto follows the display link during
+-// sustained typing, without a second timer. Isolated keystrokes reserve
+-// a buffer but do not keep redrawing the same grid.
++// Main thread, monotonic seconds. Only Performance keeps the compositor
++// busy between keystrokes. Auto reserves the next buffer without redrawing
++// an unchanged grid, and Efficiency coalesces output on the display link.
+ class FramePacing {
+     PacingMode policy = PacingMode::Auto;
+-    bool typing = false;
+     double pulse = 1.0/240.0;
+     double key = 0, resume = 0, last = 0;
+ public:
+     PacingMode mode() const { return policy; }
+     bool accelerate() const { return policy!=PacingMode::Efficiency; }
+-    bool useTimer() const { return policy==PacingMode::Performance; }
+-    bool repeatFrames() const { return useTimer() || (policy==PacingMode::Auto && typing); }
++    bool repeatFrames() const { return policy==PacingMode::Performance; }
+     void setMode(PacingMode mode) {
+         if (mode == policy) return;
+         cancel();
+@@ -72,7 +70,6 @@
+     double input(double now, double lastChange) {
+         if (!accelerate()) return 0;
+         const bool burst = key>0 && now-key<0.0013;
+-        typing = key>0 && now-key<0.100;
+         key = now;
+         // In a burst the first PTY read often predates the reply. Allow
+         // one short coalescing window without ever blocking the UI thread.
+@@ -86,7 +83,7 @@
+         return !interactive(now) || repeatDue(now) ||
+             (now-key<0.0035 && now-last>=0.0012);
+     }
+-    void cancel() { typing = false; key = resume = last = 0; }
++    void cancel() { key = resume = last = 0; }
+ };
+ 
+ // Own all the data needed after releasing the terminal lock. Slot rotation keeps
+--- a/app/TerminalView.mm
++++ b/app/TerminalView.mm
+@@ -295,7 +295,7 @@
+         _pulse = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER,0,DISPATCH_TIMER_STRICT,dispatch_get_main_queue());
+         dispatch_source_set_event_handler(_pulse, ^{
+             TerminalView* view = weakView;
+-            if (!view || view->_closed || view->_link.paused || !view->_pacing.useTimer()) return;
++            if (!view || view->_closed || view->_link.paused || !view->_pacing.repeatFrames()) return;
+             if (view->_session->demand.urgent() || view->_pacing.repeatDue(CACurrentMediaTime()))
+                 [view displayTick:view->_link];
+         });
+@@ -810,7 +810,7 @@
+ // the next display tick. The output-only path stays synchronized by Metal.
+ - (void)updatePulse {
+     if (!_pulse) return;
+-    if (_interactive && _pacing.useTimer()) {
++    if (_interactive && _pacing.repeatFrames()) {
+         uint64_t ns = uint64_t(_pacing.period()*1e9);
+         dispatch_source_set_timer(_pulse,dispatch_time(DISPATCH_TIME_NOW,ns),ns,100000);
+     } else {

@@ -1,0 +1,29 @@
+MISS glass-long-0.json.gz fixed 114.26fps/8.34ms
+MISS glass-mixed-0.json.gz idle P95=16.548ms, busy P95=14.863ms, fixed 116.34fps/8.33ms, saturation 118.24fps/8.33ms
+MISS glass-mixed-1.json.gz idle P95=20.476ms, busy P95=18.737ms
+MISS glass-ssh-0.json.gz ssh P95=33.488ms
+MISS glass-ssh-1.json.gz ssh P95=33.671ms
+MISS glass-ssh-2.json.gz ssh P95=36.211ms
+MISS glass-ssh-3.json.gz ssh P95=34.645ms
+MISS glass-ssh-tmux-0.json.gz ssh-tmux P95=35.157ms
+MISS glass-ssh5-0.json.gz ssh5 P95=19.299ms
+MISS photo-long-0.json.gz fixed 116.63fps/8.33ms, saturation 119.00fps/8.33ms
+MISS photo-mixed-0.json.gz idle P95=29.363ms, busy P95=12.357ms, fixed 114.41fps/8.34ms
+MISS photo-mixed-1.json.gz idle P95=20.422ms, busy P95=14.586ms, fixed 116.72fps/8.33ms
+MISS photo-ssh-0.json.gz ssh P95=34.079ms
+MISS photo-ssh-1.json.gz ssh P95=32.704ms
+MISS photo-ssh-2.json.gz ssh P95=35.140ms
+MISS photo-ssh-3.json.gz ssh P95=33.411ms
+MISS photo-ssh-tmux-0.json.gz ssh-tmux P95=38.250ms
+MISS photo-ssh5-0.json.gz ssh5 P95=18.049ms
+MISS solid-long-0.json.gz fixed 115.21fps/8.34ms, saturation 116.68fps/8.34ms
+MISS solid-mixed-0.json.gz idle P95=19.613ms, busy P95=13.838ms, fixed 116.76fps/8.33ms, saturation 116.61fps/8.33ms
+MISS solid-mixed-1.json.gz idle P95=18.974ms, busy P95=14.548ms, fixed 110.53fps/16.67ms, saturation 113.62fps/16.67ms
+MISSING solid-ssh-0.json.gz submit=[44] display=[44]
+MISS solid-ssh-1.json.gz ssh P95=33.856ms
+MISS solid-ssh-2.json.gz ssh P95=31.323ms
+MISS solid-ssh-3.json.gz ssh P95=34.224ms
+MISS solid-ssh-tmux-0.json.gz ssh-tmux P95=34.514ms
+MISS solid-ssh5-0.json.gz ssh5 P95=17.794ms
+50 files, invalid=0, missing=1, performance misses=26/27 Cube presentation runs
+Valid traces with keys=3200, visibility samples=585, max gap=1.018s, shutdown-only callback gaps=51, SSH=chacha20-poly1305@openssh.com

@@ -1,0 +1,14 @@
+MISS auto-mixed-0.json.gz idle P95=16.781ms, fixed 117.41fps/8.33ms, saturation 118.06fps/8.33ms
+MISS auto-mixed-1.json.gz fixed 116.76fps/8.33ms, saturation 118.97fps/8.33ms
+MISSING auto-ssh-0.json.gz submit=[27] display=[27]
+MISS auto-ssh-1.json.gz ssh P95=31.387ms
+MISS efficiency-mixed-0.json.gz idle P95=27.395ms, busy P95=40.589ms, fixed 60.00fps/16.67ms, saturation 59.72fps/16.67ms
+MISS efficiency-mixed-1.json.gz idle P95=28.548ms, busy P95=40.660ms, fixed 60.00fps/16.67ms, saturation 59.37fps/16.67ms
+MISS efficiency-ssh-0.json.gz ssh P95=50.056ms
+MISS efficiency-ssh-1.json.gz ssh P95=48.320ms
+MISS performance-mixed-0.json.gz busy P95=22.530ms, fixed 117.97fps/8.33ms
+MISS performance-mixed-1.json.gz fixed 118.91fps/8.33ms
+MISS performance-ssh-0.json.gz ssh P95=31.916ms
+MISS performance-ssh-1.json.gz ssh P95=32.380ms
+12 files, invalid=0, missing=1, performance misses=11/12 Cube presentation runs
+Valid traces with keys=960, visibility samples=133, max gap=1.003s, shutdown-only callback gaps=14, SSH=chacha20-poly1305@openssh.com

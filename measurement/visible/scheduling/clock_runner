@@ -1,0 +1,12 @@
+#!/bin/zsh
+set -eu
+python3 -B "$(dirname "$0")/clock_trial.py"
+function check_clocked_output() {
+   local variant=$1
+   shift
+   python3 -B bench/visible/run.py build-visible/clock/$variant --cube clock --modes glass --tasks scroll --seconds 10 --saturation 0 "$@"
+}
+check_clocked_output sync
+check_clocked_output early --env PREFETCH=1
+check_clocked_output clocked --env PREFETCH=1 --env CLOCKED=1 --env UNSYNC=1
+check_clocked_output each --env CLOCKED=1 --env UNSYNC=1

@@ -1,0 +1,30 @@
+Built-in                 53.60 ms  2400x1640  15.01 MiB
+Custom PNG               46.46 ms  2400x1640  15.01 MiB
+Custom PNG (cached)       0.58 ms  2400x1640  15.01 MiB
+PNG + 12px blur          42.47 ms  2400x1640  15.01 MiB
+PNG + blur (cached)       0.58 ms  2400x1640  15.01 MiB
+Tint + foreground (200 updates, cached image): P50 52.96 us  P95 56.63 us
+Built-in                 53.34 ms  2400x1640  15.01 MiB
+Custom PNG               46.50 ms  2400x1640  15.01 MiB
+Custom PNG (cached)       0.60 ms  2400x1640  15.01 MiB
+PNG + 12px blur          37.52 ms  2400x1640  15.01 MiB
+PNG + blur (cached)       0.69 ms  2400x1640  15.01 MiB
+Tint + foreground (200 updates, cached image): P50 47.50 us  P95 65.71 us
+Built-in                 54.03 ms  2400x1640  15.01 MiB
+Custom PNG               46.37 ms  2400x1640  15.01 MiB
+Custom PNG (cached)       0.61 ms  2400x1640  15.01 MiB
+PNG + 12px blur          37.44 ms  2400x1640  15.01 MiB
+PNG + blur (cached)       0.65 ms  2400x1640  15.01 MiB
+Tint + foreground (200 updates, cached image): P50 47.75 us  P95 57.04 us
+Built-in                 56.33 ms  2400x1640  15.01 MiB
+Custom PNG               47.21 ms  2400x1640  15.01 MiB
+Custom PNG (cached)       0.58 ms  2400x1640  15.01 MiB
+PNG + 12px blur          41.01 ms  2400x1640  15.01 MiB
+PNG + blur (cached)       0.61 ms  2400x1640  15.01 MiB
+Tint + foreground (200 updates, cached image): P50 47.75 us  P95 56.04 us
+Built-in                 53.21 ms  2400x1640  15.01 MiB
+Custom PNG               44.36 ms  2400x1640  15.01 MiB
+Custom PNG (cached)       0.62 ms  2400x1640  15.01 MiB
+PNG + 12px blur          37.40 ms  2400x1640  15.01 MiB
+PNG + blur (cached)       0.74 ms  2400x1640  15.01 MiB
+Tint + foreground (200 updates, cached image): P50 47.21 us  P95 60.21 us

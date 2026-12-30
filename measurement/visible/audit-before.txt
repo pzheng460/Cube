@@ -1,0 +1,6 @@
+MISS solid-mixed-0.json.gz fixed 116.98fps/8.33ms
+MISS solid-mixed-1.json.gz idle P95=24.022ms, busy P95=14.972ms, fixed 117.84fps/8.33ms, saturation 118.79fps/8.33ms
+MISS solid-ssh-0.json.gz ssh P95=38.334ms
+MISS solid-ssh-1.json.gz ssh P95=41.912ms
+4 files, invalid=0, missing=0, performance misses=4/4 Cube presentation runs
+Valid traces with keys=320, visibility samples=39, max gap=1.001s, shutdown-only callback gaps=6, SSH=chacha20-poly1305@openssh.com
